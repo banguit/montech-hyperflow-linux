@@ -60,7 +60,7 @@ jobs:
           mkdir -p out
           cp -v build/*.deb montech-hyperflow-*.tar.gz out/
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: dist
           path: out/*
@@ -99,7 +99,7 @@ jobs:
           find "$HOME/rpmbuild/SRPMS" -name '*.rpm' -exec cp -v {} out/ \;
           rpmlint out/*.rpm || echo "::warning::rpmlint reported issues (advisory)"
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: rpm
           path: out/*.rpm
@@ -150,7 +150,7 @@ jobs:
           mkdir -p out
           find . -maxdepth 2 -name '*.AppImage' -exec cp -v {} out/ \;
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: appimage
           path: out/*.AppImage
@@ -168,7 +168,7 @@ jobs:
       - uses: actions/checkout@v5
 
       # No name/pattern: take whichever artifacts this run actually produced.
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v6
         with:
           path: dist
           merge-multiple: true
