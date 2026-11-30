@@ -26,20 +26,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python: ["3.10", "3.11", "3.12", "3.13"]
         os: [ubuntu-latest]
         include:
-          # actions/setup-python publishes no 3.8 build for ubuntu-24.04, which
-          # is what ubuntu-latest resolves to. 3.8 is still the floor declared
-          # in pyproject.toml (RHEL 8 / Ubuntu 20.04 era), so that leg runs on
-          # the newest runner image that still has a 3.8 to install.
+          # End-of-life Pythons get pinned to an older image. setup-python
+          # publishes no build of them for what ubuntu-latest currently
+          # resolves to (26.04), and 3.9 moved into this list the day the
+          # label rolled from 24.04: "The version '3.9' with architecture
+          # 'x64' was not found for Ubuntu 26.04".
+          #
+          # They stay tested rather than dropped because pyproject.toml
+          # declares >=3.8 and the distros that ship these are exactly the
+          # long-support ones this driver is likely to land on -- Debian 11
+          # has 3.9, RHEL 8 has 3.8.
+          #
+          # When ubuntu-22.04 is retired in turn, either raise the floor in
+          # pyproject.toml or test these in a container image instead.
           - python: "3.8"
+            os: ubuntu-22.04
+          - python: "3.9"
             os: ubuntu-22.04
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         id: py
         with:
           python-version: ${{ matrix.python }}
@@ -83,9 +94,9 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -214,7 +225,7 @@ jobs:
     name: build the .deb
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: make deb
         run: make deb
@@ -248,7 +259,7 @@ jobs:
           done
         shell: bash
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: deb
           path: build/*.deb
@@ -262,7 +273,7 @@ jobs:
     name: staged install layout
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: make install-core install-tray into a DESTDIR
         run: |
@@ -373,7 +384,7 @@ jobs:
     name: udev / desktop / polkit / appstream
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: install validators
         run: |

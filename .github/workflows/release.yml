@@ -18,7 +18,7 @@ jobs:
     name: source tarball + .deb
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0        # make tarball is git archive HEAD
 
@@ -60,7 +60,7 @@ jobs:
           mkdir -p out
           cp -v build/*.deb montech-hyperflow-*.tar.gz out/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: dist
           path: out/*
@@ -82,7 +82,7 @@ jobs:
         run: dnf -y install --setopt=install_weak_deps=False
              git make python3 rpm-build rpmlint tar findutils systemd-rpm-macros
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -99,7 +99,7 @@ jobs:
           find "$HOME/rpmbuild/SRPMS" -name '*.rpm' -exec cp -v {} out/ \;
           rpmlint out/*.rpm || echo "::warning::rpmlint reported issues (advisory)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: rpm
           path: out/*.rpm
@@ -112,7 +112,7 @@ jobs:
     runs-on: ubuntu-22.04
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: build
         run: |
@@ -150,7 +150,7 @@ jobs:
           mkdir -p out
           find . -maxdepth 2 -name '*.AppImage' -exec cp -v {} out/ \;
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: appimage
           path: out/*.AppImage
@@ -165,10 +165,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # No name/pattern: take whichever artifacts this run actually produced.
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           path: dist
           merge-multiple: true
